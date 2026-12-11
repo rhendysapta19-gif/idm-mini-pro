@@ -287,7 +287,7 @@ class MainActivity : Activity() {
 
     private fun fileName(url: String): String {
         val path = Uri.parse(url).lastPathSegment ?: "video.mp4"
-        val decoded = try { URLDecoder.decode(path, "UTF-8") } catch (_: Exception) { path }
+        val decoded = try { URLDecoder.decode(path, "UTF-8") } catch (e: Exception) { path }
         val safe = decoded.replace(Regex("[^A-Za-z0-9._-]"), "_").take(90)
         return safe.ifBlank { "video.mp4" }
     }
@@ -302,7 +302,7 @@ class MainActivity : Activity() {
             val uri = Uri.parse(value)
             if (uri.host.isNullOrBlank() || uri.scheme !in listOf("http", "https")) null
             else uri.toString()
-        } catch (_: Exception) { null }
+        } catch (e: Exception) { null }
     }
 
     private fun refreshCount() { count.text = "Tautan video terdeteksi (${seen.size})" }
