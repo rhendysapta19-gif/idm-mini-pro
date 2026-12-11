@@ -60,7 +60,7 @@ class MainActivity : Activity() {
         }
         urlBox = EditText(this).apply {
             hint = "Masukkan alamat situs atau halaman video"
-            singleLine = true
+            setSingleLine(true)
             textSize = 14f
             setPadding(dp(12), 0, dp(12), 0)
             setBackgroundColor(0xFFFFFFFF.toInt())
